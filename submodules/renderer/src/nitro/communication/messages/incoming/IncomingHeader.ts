@@ -470,4 +470,5 @@ export class IncomingHeader
     public static RENTABLE_FURNI_RENT_OR_BUYOUT_OFFER = 35;
     public static HANDSHAKE_IDENTITY_ACCOUNT = 3523;
     public static RP_INVENTORY = 5300;
+    public static BATTLEPASS_DATA = 5400;
 }
