@@ -108,6 +108,7 @@ export const ToolbarView: FC<{ isInRoom: boolean }> = props =>
                             <Base pointer className="navigation-item icon icon-camera click-box" onClick={ event => CreateLinkEvent('camera/toggle') } /> }
                         { isMod &&
                             <Base pointer className="navigation-item icon icon-modtools click-box" onClick={ event => CreateLinkEvent('mod-tools/toggle') } /> }
+                        <Base pointer className="navigation-item icon icon-battlepass click-box" onClick={ event => CreateLinkEvent('battlepass/toggle') } />
                     </Flex>
                     <Flex alignItems="center" id="toolbar-chat-input-container" />
                 </Flex>

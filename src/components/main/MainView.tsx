@@ -1,9 +1,10 @@
 import { HabboWebTools, ILinkEventTracker, RoomSessionEvent } from '@nitrots/nitro-renderer';
-import { FC, useEffect, useState } from 'react';
+import { FC, useCallback, useEffect, useState } from 'react';
 import { AddEventLinkTracker, GetCommunication, RemoveLinkEventTracker } from '../../api';
 import { AnimatePresence, motion } from 'framer-motion';
+import { NitroCommunicationDemoEvent, NitroEvent } from '@nitrots/nitro-renderer';
 import { Base } from '../../common';
-import { useRoomSessionManagerEvent } from '../../hooks';
+import { useMainEvent, useRoomSessionManagerEvent } from '../../hooks';
 import { AchievementsView } from '../achievements/AchievementsView';
 import { AvatarEditorView } from '../avatar-editor/AvatarEditorView';
 import { CameraWidgetView } from '../camera/CameraWidgetView';
@@ -12,6 +13,7 @@ import { CatalogView } from '../catalog/CatalogView';
 import { ChatHistoryView } from '../chat-history/ChatHistoryView';
 import { FloorplanEditorView } from '../floorplan-editor/FloorplanEditorView';
 import { FriendsView } from '../friends/FriendsView';
+import { BattlePassView } from '../battlepass/BattlePassView';
 import { GameCenterView } from '../game-center/GameCenterView';
 import { GroupsView } from '../groups/GroupsView';
 import { GuideToolView } from '../guide-tool/GuideToolView';
@@ -31,14 +33,28 @@ import { UserProfileView } from '../user-profile/UserProfileView';
 import { UserSettingsView } from '../user-settings/UserSettingsView';
 import { WiredView } from '../wired/WiredView';
 import { YoutubeTvView } from '../youtube-tv/YoutubeTvView';
+import { DisconnectedView } from './DisconnectedView';
 
 export const MainView: FC<{}> = props =>
 {
     const [ isReady, setIsReady ] = useState(false);
     const [ landingViewVisible, setLandingViewVisible ] = useState(true);
+    const [ isDisconnected, setIsDisconnected ] = useState(false);
 
     useRoomSessionManagerEvent<RoomSessionEvent>(RoomSessionEvent.CREATED, event => setLandingViewVisible(false));
     useRoomSessionManagerEvent<RoomSessionEvent>(RoomSessionEvent.ENDED, event => setLandingViewVisible(event.openLandingView));
+
+    const onMainEvent = useCallback((event: NitroEvent) =>
+    {
+        switch(event.type)
+        {
+            case NitroCommunicationDemoEvent.CONNECTION_CLOSED:
+                setIsDisconnected(true);
+                return;
+        }
+    }, []);
+
+    useMainEvent(NitroCommunicationDemoEvent.CONNECTION_CLOSED, onMainEvent);
 
     useEffect(() =>
     {
@@ -120,6 +136,8 @@ export const MainView: FC<{}> = props =>
             <GameCenterView />
             <FloorplanEditorView />
 			<YoutubeTvView />
+            <BattlePassView />
+            { isDisconnected && <DisconnectedView /> }
         </Base>
     );
 }

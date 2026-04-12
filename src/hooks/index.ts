@@ -1,4 +1,5 @@
 export * from './achievements';
+export * from './battlepass';
 export * from './camera';
 export * from './catalog';
 export * from './chat-history';
