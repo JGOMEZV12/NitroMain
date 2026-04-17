@@ -21,8 +21,8 @@ export const WiredConditionFurniHasAvatarOnView: FC<{}> = props => {
                 <Text bold>{LocalizeText('wiredfurni.params.requireall.caption')}</Text>
                 {[1, 5].map(value => (
                     <Flex key={value} gap={1} alignItems="center">
-                        <input
-                            className="form-check-input"
+                        <input className="form-control form-control-sm"
+                            className="form-check-input mt-0"
                             type="radio"
                             name="requireAll"
                             id={`requireAll${value}`}

@@ -64,7 +64,7 @@ export const WiredActionMoveFurniView: FC<{}> = props =>
             <Column gap={ 1 }>
                 <Text bold>{ LocalizeText('wiredfurni.params.movefurni') }</Text>
                 <Flex alignItems="center" gap={ 1 }>
-                    <input className="form-check-input" type="radio" name="selectedTeam" id="movement0" checked={ (movement === 0) } onChange={ event => setMovement(0) } />
+                    <input className="form-control form-control-sm" className="form-check-input mt-0" type="radio" name="selectedTeam" id="movement0" checked={ (movement === 0) } onChange={ event => setMovement(0) } />
                     <Text>{ LocalizeText('wiredfurni.params.movefurni.0') }</Text>
                 </Flex>
                 <Flex gap={ 1 }>
@@ -72,7 +72,7 @@ export const WiredActionMoveFurniView: FC<{}> = props =>
                     {
                         return (
                             <Flex alignItems="center" key={ option.value } gap={ 1 }>
-                                <input className="form-check-input" type="radio" name="movement" id={ `movement${ option.value }` } checked={ (movement === option.value) } onChange={ event => setMovement(option.value) } />
+                                <input className="form-control form-control-sm" className="form-check-input mt-0" type="radio" name="movement" id={ `movement${ option.value }` } checked={ (movement === option.value) } onChange={ event => setMovement(option.value) } />
                                 <i className={ `icon icon-${ option.icon }` } />
                             </Flex>
                         )
@@ -86,7 +86,7 @@ export const WiredActionMoveFurniView: FC<{}> = props =>
                 {
                     return (
                         <Flex alignItems="center" key={ option } gap={ 1 }>
-                            <input className="form-check-input" type="radio" name="rotation" id={ `rotation${ option }` } checked={ (rotation === option) } onChange={ event => setRotation(option) } />
+                            <input className="form-control form-control-sm" className="form-check-input mt-0" type="radio" name="rotation" id={ `rotation${ option }` } checked={ (rotation === option) } onChange={ event => setRotation(option) } />
                             <Text>
                                 { [ 1, 2 ].includes(option) && <i className={ `icon icon-rot-${ option }` } /> }
                                 { LocalizeText(`wiredfurni.params.rotatefurni.${ option }`) }

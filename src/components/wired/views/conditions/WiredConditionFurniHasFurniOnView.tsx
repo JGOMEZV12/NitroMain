@@ -24,7 +24,7 @@ export const WiredConditionFurniHasFurniOnView: FC<{}> = props =>
                 {
                     return (
                         <Flex alignItems="center" gap={ 1 } key={ value }>
-                            <input className="form-check-input" type="radio" name="requireAll" id={ `requireAll${ value }` } checked={ (requireAll === value) } onChange={ event => setRequireAll(value) } />
+                            <input className="form-control form-control-sm" className="form-check-input mt-0" type="radio" name="requireAll" id={ `requireAll${ value }` } checked={ (requireAll === value) } onChange={ event => setRequireAll(value) } />
                             <Text>{ LocalizeText('wiredfurni.params.requireall.' + value) }</Text>
                         </Flex>
                     )

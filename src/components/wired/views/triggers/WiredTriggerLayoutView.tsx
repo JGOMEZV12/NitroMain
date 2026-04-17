@@ -1,52 +1,79 @@
-import { WiredTriggerLayout } from '../../../../api';
+import { WiredTriggerLayoutCode } from '../../../../api';
 import { WiredTriggerAvatarEnterRoomView } from './WiredTriggerAvatarEnterRoomView';
+import { WiredTriggerAvatarLeaveRoomView } from './WiredTriggerAvatarLeaveRoomView';
 import { WiredTriggerAvatarSaysSomethingView } from './WiredTriggerAvatarSaysSomethingView';
 import { WiredTriggerAvatarWalksOffFurniView } from './WiredTriggerAvatarWalksOffFurniView';
 import { WiredTriggerAvatarWalksOnFurniView } from './WiredTriggerAvatarWalksOnFurni';
 import { WiredTriggerBotReachedAvatarView } from './WiredTriggerBotReachedAvatarView';
 import { WiredTriggerBotReachedStuffView } from './WiredTriggerBotReachedStuffView';
+import { WiredTriggerClickFurniView } from './WiredTriggerClickFurniView';
+import { WiredTriggerClickTileView } from './WiredTriggerClickTileView';
+import { WiredTriggerClickUserView } from './WiredTriggerClickUserView';
+import { WiredTriggerClockCounterView } from './WiredTriggerClockCounterView';
 import { WiredTriggerCollisionView } from './WiredTriggerCollisionView';
+import { WiredTriggerUserPerformsActionView } from './WiredTriggerUserPerformsActionView';
+import { WiredTriggerVariableChangedView } from './WiredTriggerVariableChangedView';
 import { WiredTriggeExecuteOnceView } from './WiredTriggerExecuteOnceView';
 import { WiredTriggeExecutePeriodicallyLongView } from './WiredTriggerExecutePeriodicallyLongView';
 import { WiredTriggeExecutePeriodicallyView } from './WiredTriggerExecutePeriodicallyView';
+import { WiredTriggeExecutePeriodicallyShortView } from './WiredTriggerExecutePeriodicallyShortView';
 import { WiredTriggerGameEndsView } from './WiredTriggerGameEndsView';
 import { WiredTriggerGameStartsView } from './WiredTriggerGameStartsView';
 import { WiredTriggeScoreAchievedView } from './WiredTriggerScoreAchievedView';
+import { WiredTriggerReceiveSignalView } from './WiredTriggerReceiveSignalView';
 import { WiredTriggerToggleFurniView } from './WiredTriggerToggleFurniView';
 
-export const WiredTriggerLayoutView = (code: number) =>
+export const WiredTriggerLayoutCodeView = (code: number) =>
 {
     switch(code)
     {
-        case WiredTriggerLayout.AVATAR_ENTERS_ROOM:
+        case WiredTriggerLayoutCode.AVATAR_ENTERS_ROOM:
             return <WiredTriggerAvatarEnterRoomView />;
-        case WiredTriggerLayout.AVATAR_SAYS_SOMETHING:
+        case WiredTriggerLayoutCode.AVATAR_LEAVES_ROOM:
+            return <WiredTriggerAvatarLeaveRoomView />;
+        case WiredTriggerLayoutCode.AVATAR_SAYS_SOMETHING:
             return <WiredTriggerAvatarSaysSomethingView />;
-        case WiredTriggerLayout.AVATAR_WALKS_OFF_FURNI:
+        case WiredTriggerLayoutCode.AVATAR_WALKS_OFF_FURNI:
             return <WiredTriggerAvatarWalksOffFurniView />;
-        case WiredTriggerLayout.AVATAR_WALKS_ON_FURNI:
+        case WiredTriggerLayoutCode.AVATAR_WALKS_ON_FURNI:
             return <WiredTriggerAvatarWalksOnFurniView />;
-        case WiredTriggerLayout.BOT_REACHED_AVATAR:
+        case WiredTriggerLayoutCode.BOT_REACHED_AVATAR:
             return <WiredTriggerBotReachedAvatarView />;
-        case WiredTriggerLayout.BOT_REACHED_STUFF:
+        case WiredTriggerLayoutCode.BOT_REACHED_STUFF:
             return <WiredTriggerBotReachedStuffView />;
-        case WiredTriggerLayout.COLLISION:
+        case WiredTriggerLayoutCode.CLICK_FURNI:
+            return <WiredTriggerClickFurniView />;
+        case WiredTriggerLayoutCode.CLICK_TILE:
+            return <WiredTriggerClickTileView />;
+        case WiredTriggerLayoutCode.CLICK_USER:
+            return <WiredTriggerClickUserView />;
+        case WiredTriggerLayoutCode.CLOCK_COUNTER:
+            return <WiredTriggerClockCounterView />;
+        case WiredTriggerLayoutCode.VARIABLE_CHANGED:
+            return <WiredTriggerVariableChangedView />;
+        case WiredTriggerLayoutCode.USER_PERFORMS_ACTION:
+            return <WiredTriggerUserPerformsActionView />;
+        case WiredTriggerLayoutCode.COLLISION:
             return <WiredTriggerCollisionView />;
-        case WiredTriggerLayout.EXECUTE_ONCE:
+        case WiredTriggerLayoutCode.EXECUTE_ONCE:
             return <WiredTriggeExecuteOnceView />;
-        case WiredTriggerLayout.EXECUTE_PERIODICALLY:
+        case WiredTriggerLayoutCode.EXECUTE_PERIODICALLY:
             return <WiredTriggeExecutePeriodicallyView />;
-        case WiredTriggerLayout.EXECUTE_PERIODICALLY_LONG:
+        case WiredTriggerLayoutCode.EXECUTE_PERIODICALLY_SHORT:
+            return <WiredTriggeExecutePeriodicallyShortView />;
+        case WiredTriggerLayoutCode.EXECUTE_PERIODICALLY_LONG:
             return <WiredTriggeExecutePeriodicallyLongView />;
-        case WiredTriggerLayout.GAME_ENDS:
+        case WiredTriggerLayoutCode.GAME_ENDS:
             return <WiredTriggerGameEndsView />;
-        case WiredTriggerLayout.GAME_STARTS:
+        case WiredTriggerLayoutCode.GAME_STARTS:
             return <WiredTriggerGameStartsView />;
-        case WiredTriggerLayout.SCORE_ACHIEVED:
+        case WiredTriggerLayoutCode.SCORE_ACHIEVED:
             return <WiredTriggeScoreAchievedView />;
-        case WiredTriggerLayout.TOGGLE_FURNI:
+        case WiredTriggerLayoutCode.TOGGLE_FURNI:
             return <WiredTriggerToggleFurniView />;
+        case WiredTriggerLayoutCode.RECEIVE_SIGNAL:
+            return <WiredTriggerReceiveSignalView />;
     }
 
     return null;
-}
+};
