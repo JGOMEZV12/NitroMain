@@ -20,6 +20,7 @@ export const WiredTriggerClickFurniView: FC<{}> = () =>
 
     useEffect(() =>
     {
+        if(!trigger) return;
         setFurniSource((trigger?.intData?.length > 0) ? normalizeFurniSource(trigger.intData[0]) : 100);
     }, [ trigger ]);
 

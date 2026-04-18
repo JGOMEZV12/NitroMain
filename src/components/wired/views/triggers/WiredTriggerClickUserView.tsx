@@ -1,38 +1,34 @@
 import { FC, useEffect, useState } from 'react';
-import { LocalizeText, WiredFurniType } from '../../../../api';
-import { Text } from '../../../../common';
+import { WiredFurniType } from '../../../../api';
 import { useWired } from '../../../../hooks';
+import { WiredSourceOption, WiredSourcesSelector } from '../WiredSourcesSelector';
 import { WiredTriggerBaseView } from './WiredTriggerBaseView';
+
+const FURNI_SOURCE_OPTIONS: WiredSourceOption[] = [
+    { value: 100, label: 'wiredfurni.params.sources.furni.100' },
+    { value: 200, label: 'wiredfurni.params.sources.furni.200' }
+];
+
+const normalizeFurniSource = (value: number) => (FURNI_SOURCE_OPTIONS.some(option => (option.value === value)) ? value : 100);
 
 export const WiredTriggerClickUserView: FC<{}> = () =>
 {
-    const [ blockMenuOpen, setBlockMenuOpen ] = useState(false);
-    const [ doNotRotate, setDoNotRotate ] = useState(false);
     const { trigger = null, setIntParams = null } = useWired();
+    const [ furniSource, setFurniSource ] = useState(100);
 
-    const save = () => setIntParams([
-        blockMenuOpen ? 1 : 0,
-        doNotRotate ? 1 : 0
-    ]);
+    const save = () => setIntParams([ furniSource ]);
 
     useEffect(() =>
     {
-        setBlockMenuOpen((trigger?.intData?.length > 0) ? (trigger.intData[0] === 1) : false);
-        setDoNotRotate((trigger?.intData?.length > 1) ? (trigger.intData[1] === 1) : false);
+        if(!trigger) return;
+        setFurniSource((trigger?.intData?.length > 0) ? normalizeFurniSource(trigger.intData[0]) : 100);
     }, [ trigger ]);
 
     return (
-        <WiredTriggerBaseView hasSpecialInput={ true } requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_NONE } save={ save }>
-            <div className="flex flex-col gap-1">
-                <div className="flex items-center gap-1">
-                    <input checked={ blockMenuOpen } className="form-check-input" id="clickUserBlockMenuOpen" type="checkbox" onChange={ event => setBlockMenuOpen(event.target.checked) } />
-                    <Text>{ LocalizeText('wiredfurni.params.click_user.block_menu_open') }</Text>
-                </div>
-                <div className="flex items-center gap-1">
-                    <input checked={ doNotRotate } className="form-check-input" id="clickUserDoNotRotate" type="checkbox" onChange={ event => setDoNotRotate(event.target.checked) } />
-                    <Text>{ LocalizeText('wiredfurni.params.click_user.do_not_rotate') }</Text>
-                </div>
-            </div>
-        </WiredTriggerBaseView>
+        <WiredTriggerBaseView
+            hasSpecialInput={ false }
+            requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_BY_ID_BY_TYPE_OR_FROM_CONTEXT }
+            save={ save }
+            footer={ <WiredSourcesSelector showFurni={ true } furniSource={ furniSource } furniSources={ FURNI_SOURCE_OPTIONS } onChangeFurni={ setFurniSource } /> } />
     );
 };

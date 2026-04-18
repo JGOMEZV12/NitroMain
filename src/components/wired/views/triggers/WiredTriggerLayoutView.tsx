@@ -13,13 +13,13 @@ import { WiredTriggerClockCounterView } from './WiredTriggerClockCounterView';
 import { WiredTriggerCollisionView } from './WiredTriggerCollisionView';
 import { WiredTriggerUserPerformsActionView } from './WiredTriggerUserPerformsActionView';
 import { WiredTriggerVariableChangedView } from './WiredTriggerVariableChangedView';
-import { WiredTriggeExecuteOnceView } from './WiredTriggerExecuteOnceView';
-import { WiredTriggeExecutePeriodicallyLongView } from './WiredTriggerExecutePeriodicallyLongView';
-import { WiredTriggeExecutePeriodicallyView } from './WiredTriggerExecutePeriodicallyView';
-import { WiredTriggeExecutePeriodicallyShortView } from './WiredTriggerExecutePeriodicallyShortView';
+import { WiredTriggerExecuteOnceView } from './WiredTriggerExecuteOnceView';
+import { WiredTriggerExecutePeriodicallyLongView } from './WiredTriggerExecutePeriodicallyLongView';
+import { WiredTriggerExecutePeriodicallyView } from './WiredTriggerExecutePeriodicallyView';
+import { WiredTriggerExecutePeriodicallyShortView } from './WiredTriggerExecutePeriodicallyShortView';
 import { WiredTriggerGameEndsView } from './WiredTriggerGameEndsView';
 import { WiredTriggerGameStartsView } from './WiredTriggerGameStartsView';
-import { WiredTriggeScoreAchievedView } from './WiredTriggerScoreAchievedView';
+import { WiredTriggerScoreAchievedView } from './WiredTriggerScoreAchievedView';
 import { WiredTriggerReceiveSignalView } from './WiredTriggerReceiveSignalView';
 import { WiredTriggerToggleFurniView } from './WiredTriggerToggleFurniView';
 
@@ -56,19 +56,19 @@ export const WiredTriggerLayoutCodeView = (code: number) =>
         case WiredTriggerLayoutCode.COLLISION:
             return <WiredTriggerCollisionView />;
         case WiredTriggerLayoutCode.EXECUTE_ONCE:
-            return <WiredTriggeExecuteOnceView />;
+            return <WiredTriggerExecuteOnceView />;
         case WiredTriggerLayoutCode.EXECUTE_PERIODICALLY:
-            return <WiredTriggeExecutePeriodicallyView />;
+            return <WiredTriggerExecutePeriodicallyView />;
         case WiredTriggerLayoutCode.EXECUTE_PERIODICALLY_SHORT:
-            return <WiredTriggeExecutePeriodicallyShortView />;
+            return <WiredTriggerExecutePeriodicallyShortView />;
         case WiredTriggerLayoutCode.EXECUTE_PERIODICALLY_LONG:
-            return <WiredTriggeExecutePeriodicallyLongView />;
+            return <WiredTriggerExecutePeriodicallyLongView />;
         case WiredTriggerLayoutCode.GAME_ENDS:
             return <WiredTriggerGameEndsView />;
         case WiredTriggerLayoutCode.GAME_STARTS:
             return <WiredTriggerGameStartsView />;
         case WiredTriggerLayoutCode.SCORE_ACHIEVED:
-            return <WiredTriggeScoreAchievedView />;
+            return <WiredTriggerScoreAchievedView />;
         case WiredTriggerLayoutCode.TOGGLE_FURNI:
             return <WiredTriggerToggleFurniView />;
         case WiredTriggerLayoutCode.RECEIVE_SIGNAL:
