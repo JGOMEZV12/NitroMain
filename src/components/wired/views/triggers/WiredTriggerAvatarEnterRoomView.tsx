@@ -31,7 +31,7 @@ export const WiredTriggerAvatarEnterRoomView: FC<{}> = props =>
                     <Text>{ LocalizeText('wiredfurni.params.certainavatar') }</Text>
                 </Flex>
                 { (avatarMode === 1) &&
-                    <input className="form-control form-control-sm" type="text" className="form-control form-control-sm" value={ username } onChange={ event => setUsername(event.target.value) } /> }
+                    <input className="form-control form-control-sm" type="text"  value={ username } onChange={ event => setUsername(event.target.value) } /> }
             </Column>
         </WiredTriggerBaseView>
     );

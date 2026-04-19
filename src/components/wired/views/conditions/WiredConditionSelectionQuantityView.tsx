@@ -131,7 +131,7 @@ export const WiredConditionSelectionQuantityView: FC<{}> = () =>
             </div>
             <div className="flex flex-col gap-2">
                 <input className="form-control form-control-sm"
-                    className="form-control form-control-sm"
+
                     inputMode="numeric"
                     max={ MAX_QUANTITY }
                     min={ MIN_QUANTITY }

@@ -6,7 +6,6 @@ import furniVariableIcon from '../../../../assets/images/wired/var/icon_source_f
 import userVariableIcon from '../../../../assets/images/wired/var/icon_source_user.png';
 import { Button, Slider, Text } from '../../../../common';
 import { useWired, useWiredTools } from '../../../../hooks';
-import { NitroInput } from '../../../../layout';
 import { CLICKED_USER_SOURCE, FURNI_SOURCES, sortWiredSourceOptions, USER_SOURCES, useAvailableUserSources } from '../WiredSourcesSelector';
 import { WiredActionBaseView } from './WiredActionBaseView';
 import { WiredVariablePicker } from '../WiredVariablePicker';
@@ -227,8 +226,7 @@ export const WiredActionGiveVariableView: FC<{}> = () =>
                         <div className="nitro-wired__give-var-section-title">{ LocalizeText('wiredfurni.params.variables.value_settings') }</div>
                         <div className="nitro-wired__give-var-input-row">
                             <Text>{ LocalizeText('wiredfurni.params.variables.value_settings.initial_value') }</Text>
-                            <input className="form-control form-control-sm"
-                                className={ `nitro-wired__give-var-number ${ !selectedVariableDefinition?.hasValue ? 'nitro-wired__give-var-number--blurred' : '' }` }
+                            <input className={`form-control form-control-sm ${ `nitro-wired__give-var-number ${ !selectedVariableDefinition?.hasValue ? 'nitro-wired__give-var-number--blurred' : '' }`}` }
                                 readOnly={ !selectedVariableDefinition?.hasValue }
                                 type="number"
                                 value={ initialValueInput }

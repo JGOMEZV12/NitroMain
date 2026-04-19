@@ -116,7 +116,7 @@ export const WiredActionGiveRewardView: FC<{}> = props =>
                         <option value="2">Once every { limitationInterval } hours</option>
                         <option value="1">Once every { limitationInterval } days</option>
                     </select>
-                    { (rewardTime > 0) && <input className="form-control form-control-sm" type="number" className="form-control form-control-sm" value={ limitationInterval } onChange={ event => setLimitationInterval(Number(event.target.value)) } /> }
+                    { (rewardTime > 0) && <input className="form-control form-control-sm" type="number"  value={ limitationInterval } onChange={ event => setLimitationInterval(Number(event.target.value)) } /> }
                 </Flex>
             </Column>
             <hr className="m-0 bg-dark" />
@@ -143,8 +143,8 @@ export const WiredActionGiveRewardView: FC<{}> = props =>
                                 <input className="form-control form-control-sm" className="form-check-input mt-0" type="checkbox" checked={ reward.isBadge } onChange={ (e) => updateReward(index, e.target.checked, reward.itemCode, reward.probability) } />
                                 <Text small>Badge?</Text>
                             </Flex>
-                            <input className="form-control form-control-sm" type="text" className="form-control form-control-sm" value={ reward.itemCode } onChange={ e => updateReward(index, reward.isBadge, e.target.value, reward.probability) } placeholder="Item Code" />
-                            <input className="form-control form-control-sm" type="number" className="form-control form-control-sm" value={ reward.probability } onChange={ e => updateReward(index, reward.isBadge, reward.itemCode, Number(e.target.value)) } placeholder="Probability" />
+                            <input className="form-control form-control-sm" type="text"  value={ reward.itemCode } onChange={ e => updateReward(index, reward.isBadge, e.target.value, reward.probability) } placeholder="Item Code" />
+                            <input className="form-control form-control-sm" type="number"  value={ reward.probability } onChange={ e => updateReward(index, reward.isBadge, reward.itemCode, Number(e.target.value)) } placeholder="Probability" />
                             { (index > 0) &&
                             <Button variant="danger" onClick={ event => removeReward(index) }>
                                 <FaTrash className="fa-icon" />

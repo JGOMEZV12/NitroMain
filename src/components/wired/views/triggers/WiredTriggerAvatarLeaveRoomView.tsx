@@ -1,6 +1,6 @@
 import { FC, useEffect, useState } from 'react';
 import { LocalizeText, WiredFurniType } from '../../../../api';
-import { Column, Text } from '../../../../common';
+import { Text } from '../../../../common';
 import { useWired } from '../../../../hooks';
 import { WiredTriggerBaseView } from './WiredTriggerBaseView';
 
@@ -14,14 +14,13 @@ export const WiredTriggerAvatarLeaveRoomView: FC<{}> = props =>
 
     useEffect(() =>
     {
-        if(!trigger) return;
         setUsername(trigger.stringData);
         setAvatarMode(trigger.stringData ? 1 : 0);
     }, [ trigger ]);
 
     return (
         <WiredTriggerBaseView hasSpecialInput={ true } requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_NONE } save={ save }>
-            <Column gap={ 1 }>
+            <div className="flex flex-col gap-1">
                 <Text bold>{ LocalizeText('wiredfurni.params.picktriggerer') }</Text>
                 <div className="flex items-center gap-1">
                     <input checked={ (avatarMode === 0) } className="form-check-input" id="avatarMode0" name="avatarMode" type="radio" onChange={ event => setAvatarMode(0) } />
@@ -33,7 +32,7 @@ export const WiredTriggerAvatarLeaveRoomView: FC<{}> = props =>
                 </div>
                 { (avatarMode === 1) &&
                     <input className="form-control form-control-sm" type="text" value={ username } onChange={ event => setUsername(event.target.value) } /> }
-            </Column>
+            </div>
         </WiredTriggerBaseView>
     );
 };

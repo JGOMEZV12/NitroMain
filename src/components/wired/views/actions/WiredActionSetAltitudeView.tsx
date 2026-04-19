@@ -141,7 +141,7 @@ export const WiredActionSetAltitudeView: FC<{}> = () =>
             <div className="flex flex-col gap-1">
                 <Text bold>{ LocalizeText('wiredfurni.params.setaltitude') }</Text>
                 <input className="form-control form-control-sm"
-                    className="form-control form-control-sm"
+
                     inputMode="decimal"
                     type="text"
                     value={ altitudeInput }

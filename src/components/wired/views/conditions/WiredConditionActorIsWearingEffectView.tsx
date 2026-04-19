@@ -20,7 +20,7 @@ export const WiredConditionActorIsWearingEffectView: FC<{}> = props =>
         <WiredConditionBaseView requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_NONE } hasSpecialInput={ true } save={ save }>
             <Column gap={ 1 }>
                 <Text bold>{ LocalizeText('wiredfurni.tooltip.effectid') }</Text>
-                <input className="form-control form-control-sm" type="number" className="form-control form-control-sm" value={ effect } onChange={ event => setEffect(parseInt(event.target.value)) } />
+                <input className="form-control form-control-sm" type="number"  value={ effect } onChange={ event => setEffect(parseInt(event.target.value)) } />
             </Column>
         </WiredConditionBaseView>
     );

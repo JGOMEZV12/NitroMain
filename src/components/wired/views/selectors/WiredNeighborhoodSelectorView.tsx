@@ -380,7 +380,7 @@ export const WiredNeighborhoodSelectorView: FC<{}> = () =>
                     <Text small>X:</Text>
                     <input className="form-control form-control-sm"
                         type="number"
-                        className="form-control form-control-sm"
+
                         style={ { width: 56 } }
                         value={ curX }
                         min={ -GRID_RANGE }
@@ -389,7 +389,7 @@ export const WiredNeighborhoodSelectorView: FC<{}> = () =>
                     <Text small>Y:</Text>
                     <input className="form-control form-control-sm"
                         type="number"
-                        className="form-control form-control-sm"
+
                         style={ { width: 56 } }
                         value={ curY }
                         min={ -GRID_RANGE }
