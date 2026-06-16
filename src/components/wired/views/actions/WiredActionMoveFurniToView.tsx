@@ -63,7 +63,7 @@ export const WiredActionMoveFurniToView: FC<{}> = props =>
                     {
                         return (
                             <Flex key={ value.value } alignItems="center" gap={ 1 }>
-                                <input className="form-check-input" type="radio" name="movement" id={ `movement${ value.value }` } checked={ (movement === value.value) } onChange={ event => setMovement(value.value) } />
+                                <input className="form-control form-control-sm" className="form-check-input mt-0" type="radio" name="movement" id={ `movement${ value.value }` } checked={ (movement === value.value) } onChange={ event => setMovement(value.value) } />
                                 <Text><i className={ `icon icon-${ value.icon }` } /></Text>
                             </Flex>
                         )

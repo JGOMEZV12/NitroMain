@@ -26,7 +26,7 @@ export const WiredConditionActorIsTeamMemberView: FC<{}> = props =>
                 {
                     return (
                         <Flex key={ value } gap={ 1 } alignItems="center">
-                            <input className="form-check-input" type="radio" name="selectedTeam" id={ `selectedTeam${ value }` } checked={ (selectedTeam === value) } onChange={ event => setSelectedTeam(value) } />
+                            <input className="form-control form-control-sm" className="form-check-input mt-0" type="radio" name="selectedTeam" id={ `selectedTeam${ value }` } checked={ (selectedTeam === value) } onChange={ event => setSelectedTeam(value) } />
                             <Text>{ LocalizeText(`wiredfurni.params.team.${ value }`) }</Text>
                         </Flex>
                     ) 

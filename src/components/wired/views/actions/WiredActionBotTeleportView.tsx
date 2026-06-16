@@ -20,7 +20,7 @@ export const WiredActionBotTeleportView: FC<{}> = props =>
         <WiredActionBaseView requiresFurni={ WiredFurniType.STUFF_SELECTION_OPTION_BY_ID } hasSpecialInput={ true } save={ save }>
             <Column gap={ 1 }>
                 <Text bold>{ LocalizeText('wiredfurni.params.bot.name') }</Text>
-                <input type="text" className="form-control form-control-sm" maxLength={ 32 } value={ botName } onChange={ event => setBotName(event.target.value) } />
+                <input className="form-control form-control-sm" type="text"  maxLength={ 32 } value={ botName } onChange={ event => setBotName(event.target.value) } />
             </Column>
         </WiredActionBaseView>
     );

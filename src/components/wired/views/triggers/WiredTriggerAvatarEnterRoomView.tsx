@@ -23,15 +23,15 @@ export const WiredTriggerAvatarEnterRoomView: FC<{}> = props =>
             <Column gap={ 1 }>
                 <Text bold>{ LocalizeText('wiredfurni.params.picktriggerer') }</Text>
                 <Flex alignItems="center" gap={ 1 }>
-                    <input className="form-check-input" type="radio" name="avatarMode" id="avatarMode0" checked={ (avatarMode === 0) } onChange={ event => setAvatarMode(0) } />
+                    <input className="form-control form-control-sm" className="form-check-input" type="radio" name="avatarMode" id="avatarMode0" checked={ (avatarMode === 0) } onChange={ event => setAvatarMode(0) } />
                     <Text>{ LocalizeText('wiredfurni.params.anyavatar') }</Text>
                 </Flex>
                 <Flex alignItems="center" gap={ 1 }>
-                    <input className="form-check-input" type="radio" name="avatarMode" id="avatarMode1" checked={ (avatarMode === 1) } onChange={ event => setAvatarMode(1) } />
+                    <input className="form-control form-control-sm" className="form-check-input" type="radio" name="avatarMode" id="avatarMode1" checked={ (avatarMode === 1) } onChange={ event => setAvatarMode(1) } />
                     <Text>{ LocalizeText('wiredfurni.params.certainavatar') }</Text>
                 </Flex>
                 { (avatarMode === 1) &&
-                    <input type="text" className="form-control form-control-sm" value={ username } onChange={ event => setUsername(event.target.value) } /> }
+                    <input className="form-control form-control-sm" type="text"  value={ username } onChange={ event => setUsername(event.target.value) } /> }
             </Column>
         </WiredTriggerBaseView>
     );
